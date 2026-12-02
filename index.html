@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Secret ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --cream: #fff8f2;
+  --pink: #f8dce2;
+  --red: #a63d50;
+  --maroon: #702b3b;
+  --text: #543b40;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(145deg, #fff8f2, #f9e1e5);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+.heart {
+  position: fixed;
+  color: #d98c9c;
+  opacity: .35;
+  animation: float 8s infinite ease-in-out;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-35px) rotate(15deg); }
+}
+
+.container {
+  width: 100%;
+  max-width: 470px;
+  background: rgba(255,255,255,.85);
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 25px;
+  padding: 30px 23px;
+  box-shadow: 0 15px 50px rgba(112,43,59,.12);
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.progress {
+  height: 5px;
+  background: #f3e4e4;
+  border-radius: 20px;
+  margin-bottom: 25px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  width: 0;
+  height: 100%;
+  background: var(--red);
+  transition: width .5s ease;
+}
+
+.step {
+  display: none;
+  animation: appear .5s ease;
+}
+
+.step.active {
+  display: block;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--maroon);
+  text-align: center;
+}
+
+h1 {
+  font-size: 34px;
+  margin: 15px 0;
+}
+
+h2 {
+  font-size: 26px;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 13px;
+  line-height: 1.9;
+  text-align: center;
+  color: #80676b;
+}
+
+.emoji {
+  text-align: center;
+  font-size: 48px;
+  margin: 15px 0;
+}
+
+button {
+  border: none;
+  width: 100%;
+  padding: 14px;
+  margin-top: 17px;
+  border-radius: 30px;
+  background: var(--red);
+  color: white;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  background: var(--maroon);
+  transform: translateY(-2px);
+}
+
+button.secondary {
+  background: #f3e3e4;
+  color: var(--maroon);
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.option {
+  padding: 12px 8px;
+  border: 1px solid #ecd1d7;
+  border-radius: 13px;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: center;
+  transition: .2s;
+}
+
+.option.selected {
+  background: #f8dce2;
+  border-color: var(--red);
+  color: var(--maroon);
+  font-weight: 600;
+}
+
+label.title {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 17px 0 8px;
+}
+
+textarea, input {
+  width: 100%;
+  border: 1px solid #ead3d7;
+  border-radius: 13px;
+  background: #fffafa;
+  padding: 13px;
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  color: var(--text);
+  resize: vertical;
+}
+
+textarea:focus, input:focus {
+  border-color: var(--red);
+}
+
+textarea {
+  min-height: 95px;
+}
+
+.confession {
+  background: #fff5f4;
+  border-left: 3px solid var(--red);
+  padding: 20px;
+  border-radius: 10px;
+  margin: 20px 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  line-height: 1.9;
+  color: #70434c;
+}
+
+.consent {
+  background: #fff5f4;
+  padding: 12px;
+  border-radius: 12px;
+  margin-top: 18px;
+  font-size: 11px;
+  line-height: 1.8;
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+}
+
+.consent input {
+  width: auto;
+  margin-top: 4px;
+}
+
+.summary {
+  background: #fff5f4;
+  border-radius: 15px;
+  padding: 15px;
+  font-size: 12px;
+  line-height: 2;
+  margin-top: 15px;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  margin-top: 12px;
+  font-size: 12px;
+  text-align: center;
+}
+
+@media(max-width:380px) {
+  .container { padding: 24px 17px; }
+  h1 { font-size: 29px; }
+  h2 { font-size: 23px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="heart" style="top:10%;left:8%">♥</div>
+<div class="heart" style="top:75%;right:8%;animation-delay:2s">♡</div>
+<div class="heart" style="top:40%;right:5%;animation-delay:4s">♥</div>
+
+<div class="container">
+
+<div class="progress">
+  <div class="progress-bar" id="progress"></div>
+</div>
+
+<!-- INTRO -->
+<section class="step active" id="step0">
+  <div class="emoji">🕷️❤️</div>
+  <h1>A Little Secret</h1>
+  <p>Ada seseorang yang ingin menyampaikan sesuatu kepadamu...</p>
+
+  <div class="confession">
+    "Kalau dalam kimia kita mengenal ikatan kovalen, mungkin aku sedang mencari seseorang untuk berbagi elektron. Dan anehnya, spider-sense-ku selalu aktif setiap kali mengingatmu."
+  </div>
+
+  <p>Tenang, ini cuma permainan kecil. Tidak ada jawaban yang salah.</p>
+
+  <div class="consent">
+    <input type="checkbox" id="consent">
+    <label for="consent">
+      Aku memahami bahwa jawaban yang kukirim akan diteruskan kepada pembuat website ini.
+    </label>
+  </div>
+
+  <button onclick="startGame()">Mulai Permainan ✨</button>
+</section>
+
+<!-- BAGIAN 1 -->
+<section class="step" id="step1">
+  <div class="emoji">💗</div>
+  <h2>Tipe Cowok Ideal</h2>
+  <p>Kalau boleh tahu, kamu suka cowok yang seperti apa?</p>
+  <p><small>Boleh pilih lebih dari satu ya!</small></p>
+
+  <div class="options" id="options">
+    <div class="option" data-value="Humoris">😂 Humoris</div>
+    <div class="option" data-value="Perhatian">💌 Perhatian</div>
+    <div class="option" data-value="Nyambung diajak ngobrol">💬 Nyambung diajak ngobrol</div>
+    <div class="option" data-value="Good listener">👂 Good listener</div>
+    <div class="option" data-value="Pekerja keras">🔥 Pekerja keras</div>
+    <div class="option" data-value="Penyayang">❤️ Penyayang</div>
+    <div class="option" data-value="Setia">🫶 Setia</div>
+    <div class="option" data-value="Dewasa">🌷 Dewasa</div>
+  </div>
+
+  <label class="title">Selain itu, ada kriteria khusus atau hal kecil yang bikin kamu ilfeel/suka dari cowok?</label>
+  <textarea id="criteria" placeholder="Ceritain sedikit di sini..."></textarea>
+
+  <button onclick="nextStep(2)">Lanjut →</button>
+</section>
+
+<!-- BAGIAN 2 -->
+<section class="step" id="step2">
+  <div class="emoji">💌</div>
+  <h2>Ada Sesuatu Untukmu</h2>
+
+  <div class="confession">
+    Hai, seseorang yang mungkin tidak pernah menyadari bahwa dirinya begitu istimewa.
+
+    <br><br>
+
+    Sebenarnya ada seseorang yang sudah cukup lama mengagumimu.
+
+    <br><br>
+
+    Bukan hanya karena senyummu, tetapi juga karena hal-hal kecil tentang dirimu yang mungkin tidak kamu sadari.
+
+    <br><br>
+
+    Dia tidak tahu bagaimana cara mengungkapkannya secara langsung. Jadi, melalui halaman kecil ini, dia ingin memberitahumu satu hal...
+
+    <br><br>
+
+    Kamu adalah seseorang yang berhasil membuat hari biasa terasa sedikit lebih istimewa.
+
+    <br><br>
+
+    Tidak ada tuntutan untuk membalas perasaan ini. Dia hanya berharap kamu tahu bahwa ada seseorang yang diam-diam mengagumimu. ❤️
+  </div>
+
+  <p>Dan sekarang... waktunya menebak siapa orangnya!</p>
+
+  <button onclick="nextStep(3)">Aku Mau Menebak 🕷️</button>
+</section>
+
+<!-- BAGIAN 3 -->
+<section class="step" id="step3">
+  <div class="emoji">🕵️‍♀️</div>
+  <h2>Who Am I?</h2>
+  <p>Menurutmu, siapa orang misterius yang mengirimkan website ini?</p>
+
+  <label class="title">Nama tebakanmu:</label>
+  <input id="guess" type="text" placeholder="Aku curiga orangnya adalah...">
+
+  <label class="title">Kenapa kamu menebak orang tersebut?</label>
+  <textarea id="reason" placeholder="Ceritakan alasanmu..."></textarea>
+
+  <button onclick="nextStep(4)">Lihat Jawaban ✨</button>
+</section>
+
+<!-- ENDING -->
+<section class="step" id="step4">
+  <div class="emoji">💝</div>
+  <h2>Almost There!</h2>
+  <p>Ini rangkuman jawabanmu. Periksa sebelum mengirim, ya!</p>
+
+  <div class="summary" id="summary"></div>
+
+  <button id="sendButton" onclick="sendAnswers()">
+    Kirim Jawaban ❤️
+  </button>
+
+  <button class="secondary" onclick="sendWhatsApp()">
+    Kirim Jawaban ke Pengirim
+  </button>
+
+  <div class="status" id="status"></div>
+</section>
+
+<!-- FINAL -->
+<section class="step" id="step5">
+  <div class="emoji">💌✨</div>
+  <h1>Thank You!</h1>
+  <p>
+    Jawabanmu sudah terkirim ke semesta...
+    <br><br>
+    Mungkin sekarang sebuah rahasia akan segera menemukan jawabannya.
+    <br><br>
+    Tunggu kode selanjutnya, ya! 🕷️❤️
+  </p>
+</section>
+
+</div>
+
+<script>
+
+// ======================================
+// KONFIGURASI - GANTI BAGIAN INI
+// ======================================
+
+// 1. Ganti dengan endpoint Formspree milikmu.
+const FORMSPREE_URL = "https://formspree.io/f/xrpqnjka";
+
+// 2. Ganti dengan nomor WhatsApp milikmu.
+// Format: 628xxxxxxxxxx (tanpa + dan tanpa spasi)
+const WHATSAPP_NUMBER = "628XXXXXXXXXX";
+
+// ======================================
+
+let currentStep = 0;
+
+let answers = {
+  criteriaType: [],
+  criteriaDetail: "",
+  guess: "",
+  reason: ""
+};
+
+const steps = document.querySelectorAll(".step");
+const progress = document.getElementById("progress");
+
+function showStep(number) {
+  steps.forEach(step => step.classList.remove("active"));
+
+  steps[number].classList.add("active");
+
+  currentStep = number;
+
+  progress.style.width =
+    (number / 5 * 100) + "%";
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+function startGame() {
+  if (!document.getElementById("consent").checked) {
+    alert("Silakan baca dan setujui pemberitahuan terlebih dahulu ❤️");
+    return;
+  }
+
+  showStep(1);
+}
+
+document.querySelectorAll(".option").forEach(option => {
+  option.addEventListener("click", () => {
+    option.classList.toggle("selected");
+  });
+});
+
+function nextStep(number) {
+
+  if (number === 2) {
+    answers.criteriaType = [
+      ...document.querySelectorAll(".option.selected")
+    ].map(option => option.dataset.value);
+
+    answers.criteriaDetail =
+      document.getElementById("criteria").value.trim();
+  }
+
+  if (number === 4) {
+    answers.guess =
+      document.getElementById("guess").value.trim();
+
+    answers.reason =
+      document.getElementById("reason").value.trim();
+
+    if (!answers.guess) {
+      alert("Isi tebakanmu dulu ya!");
+      return;
+    }
+
+    showSummary();
+  }
+
+  showStep(number);
+}
+
+function showSummary() {
+
+  const summary = document.getElementById("summary");
+
+  summary.innerHTML = `
+    <b>Tipe cowok ideal:</b><br>
+    ${escapeHTML(answers.criteriaType.join(", ") || "Tidak diisi")}
+    <br><br>
+
+    <b>Kriteria tambahan:</b><br>
+    ${escapeHTML(answers.criteriaDetail || "Tidak diisi")}
+    <br><br>
+
+    <b>Nama tebakan:</b><br>
+    ${escapeHTML(answers.guess)}
+    <br><br>
+
+    <b>Alasan:</b><br>
+    ${escapeHTML(answers.reason || "Tidak diisi")}
+  `;
+}
+
+function escapeHTML(text) {
+  return String(text).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function getReport() {
+  return `
+JAWABAN CONFESS ANONIM
+
+Tipe cowok ideal:
+${answers.criteriaType.join(", ") || "Tidak diisi"}
+
+Kriteria tambahan:
+${answers.criteriaDetail || "Tidak diisi"}
+
+Tebakan pengirim:
+${answers.guess}
+
+Alasan:
+${answers.reason}
+`;
+}
+
+// Kirim otomatis melalui Formspree
+async function sendAnswers() {
+
+  const button = document.getElementById("sendButton");
+  const status = document.getElementById("status");
+
+  if (FORMSPREE_URL.includes("ISI_ID_FORM")) {
+    status.textContent =
+      "Konfigurasikan URL Formspree terlebih dahulu.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Mengirim...";
+
+  try {
+
+    const response = await fetch(FORMSPREE_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify({
+        subject: "Jawaban Confess Anonim",
+        tipe_cowok: answers.criteriaType.join(", "),
+        kriteria_tambahan: answers.criteriaDetail,
+        tebakan: answers.guess,
+        alasan: answers.reason
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error("Pengiriman gagal");
+    }
+
+    showStep(5);
+
+  } catch (error) {
+
+    status.textContent =
+      "Pengiriman gagal. Periksa koneksi atau coba lagi.";
+
+    button.disabled = false;
+    button.textContent = "Coba Kirim Lagi ❤️";
+  }
+}
+
+// Alternatif WhatsApp
+function sendWhatsApp() {
+
+  if (WHATSAPP_NUMBER.includes("X")) {
+    alert("Ganti nomor WhatsApp di bagian konfigurasi kode!");
+    return;
+  }
+
+  const message = encodeURIComponent(getReport());
+
+  const url =
+    `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+
+  window.open(url, "_blank");
+}
+
+</script>
+
+</body>
+</html>
